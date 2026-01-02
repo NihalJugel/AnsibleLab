@@ -1,0 +1,61 @@
+```markdown
+ProvisionDB_Var_06
+==================
+
+Overview
+--------
+Examples showing use of variables for provisioning a database server.
+
+Prerequisites
+-------------
+- Ansible installed.
+
+Quick tests
+-----------
+1. Inspect `db.yaml` to see variable usage and defaults.
+
+2. Run the playbook in dry-run:
+
+   ansible-playbook -i inventory db.yaml --check
+
+Notes
+-----
+- Use `--extra-vars` to override variables during test runs, for example:
+
+  ansible-playbook -i inventory db.yaml --extra-vars "db_password=secret" --check
+
+How Ansible decides and applies configuration changes
+-----------------------------------------------------
+- Facts: Gathered facts influence which variable values and installation steps apply for a given host.
+- Inventory & targeting: The `inventory` controls which hosts receive variable-driven DB tasks.
+- Variable precedence: `--extra-vars` has the highest precedence and can override other variable sources.
+- Idempotence & state: Modules ensure declared state and only change systems when a difference is detected.
+- Check mode: Use `--check` to validate the effect of variable overrides without applying them.
+- Privilege escalation: Use `become`/`-b` for operations that require elevated privileges.
+- Handlers: Service restarts are typically executed via handlers when configuration changes occur.
+
+```
+ProvisionDB_Var_06
+==================
+
+Overview
+--------
+Examples showing use of variables for provisioning a database server.
+
+Prerequisites
+-------------
+- Ansible installed.
+
+Quick tests
+-----------
+1. Inspect `db.yaml` to see variable usage and defaults.
+
+2. Run the playbook in dry-run:
+
+   ansible-playbook -i inventory db.yaml --check
+
+Notes
+-----
+- Use `--extra-vars` to override variables during test runs, for example:
+
+  ansible-playbook -i inventory db.yaml --extra-vars "db_password=secret" --check

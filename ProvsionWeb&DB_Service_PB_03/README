@@ -1,0 +1,175 @@
+````markdown
+ProvsionWeb&DB_Service_PB_03
+===========================
+
+Overview
+--------
+This folder contains a small example for provisioning a web service and a database service using Ansible playbooks and an inventory for lab/testing purposes.
+
+Included artifacts
+------------------
+- `inventory` - hosts and groups used by the examples.
+- `index.html` - sample web content that can be deployed to the webserver.
+- `web_db.yaml` - playbook (if present) that provisions web and DB services (install, configure, start).
+
+Prerequisites
+-------------
+- Ansible installed on the control machine (recommended: 2.9+).
+- Python 3 on the control machine.
+- SSH access to target hosts with a user that can `become` (sudo) to perform package/service operations.
+- On Windows, use Git Bash or WSL for a Unix-like shell experience.
+
+Basic validation and tests
+--------------------------
+1. Inspect the parsed inventory:
+
+    ansible-inventory -i inventory --list
+
+2. Verify connectivity to all hosts:
+
+    ansible all -i inventory -m ping
+
+3. (Optional) Gather facts for a host to verify platform/family:
+
+    ansible <host> -i inventory -m setup
+
+Run the playbook in check/dry-run mode
+------------------------------------
+If `web_db.yaml` is present, run a dry-run first to see planned changes:
+
+```bash
+ansible-playbook -i inventory web_db.yaml --check
+```
+
+Execute the full playbook
+------------------------
+When you are ready to apply changes:
+
+```bash
+ansible-playbook -i inventory web_db.yaml
+```
+
+Ad-hoc checks (examples)
+------------------------
+- Check Apache/httpd status on all hosts in the `web` group:
+
+    ansible web -i inventory -b -m service -a "name=apache2 state=started"    # Debian/Ubuntu
+    ansible web -i inventory -b -m service -a "name=httpd state=started"      # RHEL/CentOS
+
+- Check database service (example `mysql`/`mariadb`) on DB hosts:
+
+    ansible db -i inventory -b -m service -a "name=mysql state=started"
+
+Notes and options
+-----------------
+- Use `-b` to enable privilege escalation (become/sudo) when running package/service tasks.
+- To specify the SSH user: add `-u <user>` to Ansible commands.
+- To use a specific private key: add `--private-key /path/to/key`.
+- If the playbook or ad-hoc commands require a sudo password, add `--ask-become-pass` (or `-K`).
+
+Troubleshooting
+---------------
+- If you see SSH authentication errors, try manually SSHing to the target host:
+
+    ssh <user>@<host>
+
+- For detailed Ansible debug output, add `-vvv` to your command.
+- If package installation fails, run `ansible <host> -i inventory -m setup` to confirm OS family and package manager.
+
+Next steps
+----------
+- I can add a sample `web_db.yaml` playbook (if missing) that installs Apache and a database, deploys `index.html`, and verifies services. Tell me if you'd like a Debian-focused example, an RHEL-focused example, or a cross-platform playbook.
+
+How Ansible decides and applies configuration changes
+-----------------------------------------------------
+- Facts: Ansible gathers facts to detect OS, family, and other host-specific data used to select tasks and templates.
+- Inventory & targeting: Hosts and groups from `inventory` determine which hosts are targeted by the playbook.
+- Variable precedence: Variables resolve according to Ansible precedence (host_vars, group_vars, play vars, role defaults, etc.).
+- Idempotence & state: Modules declare desired `state` (packages, services, files) and change systems only when necessary.
+- Check mode: Use `--check` to preview changes; some modules have limited check support for cloud or package operations.
+- Privilege escalation: Use `become`/`-b` for tasks that require elevated privileges.
+- Handlers: Notified handlers run at the end of the play when tasks changed state.
+- Diff & debugging: Use `--diff` and `-vvv` to inspect rendered templates, diffs and verbose output.
+
+````
+ProvsionWeb&DB_Service_PB_03
+===========================
+
+Overview
+--------
+This folder contains a small example for provisioning a web service and a database service using Ansible playbooks and an inventory for lab/testing purposes.
+
+Included artifacts
+------------------
+- `inventory` - hosts and groups used by the examples.
+- `index.html` - sample web content that can be deployed to the webserver.
+- `web_db.yaml` - playbook (if present) that provisions web and DB services (install, configure, start).
+
+Prerequisites
+-------------
+- Ansible installed on the control machine (recommended: 2.9+).
+- Python 3 on the control machine.
+- SSH access to target hosts with a user that can `become` (sudo) to perform package/service operations.
+- On Windows, use Git Bash or WSL for a Unix-like shell experience.
+
+Basic validation and tests
+--------------------------
+1. Inspect the parsed inventory:
+
+	 ansible-inventory -i inventory --list
+
+2. Verify connectivity to all hosts:
+
+	 ansible all -i inventory -m ping
+
+3. (Optional) Gather facts for a host to verify platform/family:
+
+	 ansible <host> -i inventory -m setup
+
+Run the playbook in check/dry-run mode
+------------------------------------
+If `web_db.yaml` is present, run a dry-run first to see planned changes:
+
+```bash
+ansible-playbook -i inventory web_db.yaml --check
+```
+
+Execute the full playbook
+------------------------
+When you are ready to apply changes:
+
+```bash
+ansible-playbook -i inventory web_db.yaml
+```
+
+Ad-hoc checks (examples)
+------------------------
+- Check Apache/httpd status on all hosts in the `web` group:
+
+	ansible web -i inventory -b -m service -a "name=apache2 state=started"    # Debian/Ubuntu
+	ansible web -i inventory -b -m service -a "name=httpd state=started"      # RHEL/CentOS
+
+- Check database service (example `mysql`/`mariadb`) on DB hosts:
+
+	ansible db -i inventory -b -m service -a "name=mysql state=started"
+
+Notes and options
+-----------------
+- Use `-b` to enable privilege escalation (become/sudo) when running package/service tasks.
+- To specify the SSH user: add `-u <user>` to Ansible commands.
+- To use a specific private key: add `--private-key /path/to/key`.
+- If the playbook or ad-hoc commands require a sudo password, add `--ask-become-pass` (or `-K`).
+
+Troubleshooting
+---------------
+- If you see SSH authentication errors, try manually SSHing to the target host:
+
+	ssh <user>@<host>
+
+- For detailed Ansible debug output, add `-vvv` to your command.
+- If package installation fails, run `ansible <host> -i inventory -m setup` to confirm OS family and package manager.
+
+Next steps
+----------
+- I can add a sample `web_db.yaml` playbook (if missing) that installs Apache and a database, deploys `index.html`, and verifies services. Tell me if you'd like a Debian-focused example, an RHEL-focused example, or a cross-platform playbook.
+

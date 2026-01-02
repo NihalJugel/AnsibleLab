@@ -1,0 +1,35 @@
+ProvisionDB_04
+==============
+
+Overview
+--------
+Playbooks and examples for provisioning a database server and related configuration.
+
+Prerequisites
+-------------
+- Ansible installed and SSH access to DB hosts.
+
+Quick tests
+-----------
+1. Inspect `db.yaml` or inventory to understand targets.
+
+2. Run playbook in check mode:
+
+   ansible-playbook -i inventory db.yaml --check
+
+Notes
+-----
+- Use `-b` for tasks that require privilege escalation (package/service management).
+
+How Ansible decides and applies configuration changes
+-----------------------------------------------------
+- Facts: Ansible gathers facts to detect OS and host details used by DB installation tasks.
+- Inventory & targeting: The `inventory` selects DB hosts targeted by the playbook.
+- Variable precedence: DB credentials and settings resolve via Ansible variable precedence rules.
+- Idempotence & state: Package/service modules ensure the declared state and will only change systems when needed.
+- Check mode: Use `--check` to preview the effects of DB provisioning playbooks.
+- Privilege escalation: Use `become`/`-b` for package/service management tasks.
+- Handlers: Service restarts or reloads are usually implemented as handlers and run if changes occur.
+- Diff & debugging: Use `--diff` and `-vvv` for detailed output and configuration diffs.
+
+```

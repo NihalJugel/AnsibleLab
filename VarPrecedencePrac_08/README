@@ -1,0 +1,33 @@
+VarPrecedencePrac_08
+====================
+
+Overview
+--------
+Practice area for variable precedence in Ansible across `group_vars`, `host_vars`, playbook vars, and role defaults.
+
+Prerequisites
+-------------
+- Ansible installed.
+
+Quick tests
+-----------
+1. Inspect `vars_precedence.yaml` to see examples of precedence.
+
+2. Run the playbook and observe which variable values are applied:
+
+   ansible-playbook -i inventory vars_precedence.yaml
+
+Notes
+-----
+- Use `-v` to get more output and help correlate which variables were used.
+
+How Ansible decides and applies configuration changes
+-----------------------------------------------------
+- Facts: Gathered facts and inventory determine which variable sets are relevant for each host.
+- Variable precedence: Ansible evaluates variables according to precedence (host_vars, group_vars, play vars, role defaults, `--extra-vars`, etc.).
+- Idempotence & state: Modules apply desired state only when necessary; variable values drive the intended state.
+- Check mode: Use `--check` to preview the effect of different variable combinations without applying them.
+- Privilege escalation: Use `become` or CLI `-b` for privileged tasks influenced by variables.
+- Debugging: Use `-vvv` and `--diff` to inspect rendered templates and variable-driven changes.
+
+```

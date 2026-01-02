@@ -1,0 +1,37 @@
+AnsibleAWS_EC2_17
+=================
+
+Overview
+--------
+Examples and playbooks for provisioning resources on AWS using Ansible (EC2). May include provider-specific examples.
+
+Prerequisites
+-------------
+- Ansible (2.9+ recommended) and `boto3` Python library for AWS modules.
+- AWS credentials configured (environment vars, `~/.aws/credentials`, or instance role).
+
+Quick tests
+-----------
+1. Validate inventory or dynamic inventory script (if present).
+
+2. Run AWS-specific playbooks carefully; start with dry-run where supported or test on a disposable account:
+
+   ansible-playbook -i inventory create-ec2.yml --check
+
+Notes
+-----
+- Ensure you understand AWS costs before creating resources.
+
+How Ansible decides and applies configuration changes
+-----------------------------------------------------
+- Facts: Ansible can gather facts to determine platform details used by cloud modules or conditionals.
+- Inventory & targeting: Dynamic or static inventory determines which cloud operations or hosts are affected.
+- Variable precedence: Credentials and parameters follow Ansible's variable precedence rules.
+- Idempotence & state: Cloud modules declare the desired `state` for resources and attempt idempotent operations.
+- Check mode: Use `--check` where supported to preview resource changes (some cloud modules may have limited check support).
+- Privilege escalation: Use `become` when SSHing to provisioned instances after creation.
+- Handlers: Playbook handlers run after tasks if notifications are triggered.
+- Diff & debugging: Use `-vvv` for detailed module interaction and API call diagnostics.
+- Failure handling: Cloud operations may partially apply; inspect results and use playbook `register`/`failed_when` to control behavior.
+
+```

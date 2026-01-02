@@ -1,0 +1,34 @@
+ProvisionDB_GrpVar_07
+=====================
+
+Overview
+--------
+Examples demonstrating provisioning a DB with group variables defined under `group_vars/`.
+
+Prerequisites
+-------------
+- Ansible installed and configured.
+
+Quick tests
+-----------
+1. Review `group_vars/all` and other group vars to see variable usage.
+
+2. Run playbook using inventory and group vars:
+
+   ansible-playbook -i inventory db.yaml --check
+
+Notes
+-----
+- Group variables allow centralized configuration for groups of hosts.
+
+How Ansible decides and applies configuration changes
+-----------------------------------------------------
+- Facts: Facts and group variables combine to determine host-specific behavior for DB provisioning.
+- Inventory & targeting: Group membership determines which hosts receive the DB configuration.
+- Variable precedence: Group vars are part of the variable precedence chain and can be overridden by higher-precedence vars.
+- Idempotence & state: Tasks are written to be idempotent; state changes occur only when needed.
+- Check mode: Use `--check` to preview changes that group vars will drive.
+- Privilege escalation: Use `become` or `-b` for privileged DB operations.
+- Handlers: Use handlers to restart or reload DB services when configuration files change.
+
+```

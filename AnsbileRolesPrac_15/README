@@ -1,0 +1,39 @@
+AnsbileRolesPrac_15
+===================
+
+Overview
+--------
+Practice directory for creating and testing Ansible roles (example: `post-install`).
+
+Prerequisites
+-------------
+- Ansible installed (2.9+ recommended).
+- Familiarity with role layout (`tasks`, `handlers`, `defaults`, `vars`, `templates`, `files`).
+
+Quick tests
+-----------
+1. Lint/validate role structure manually or with `ansible-lint` (if installed):
+
+   ansible-lint roles/post-install
+
+2. Run the role inside a playbook against a test inventory:
+
+   ansible-playbook -i inventory tests/test.yml
+
+Notes
+-----
+- Role tests in `roles/post-install/tests` may provide example playbooks and inventory.
+
+How Ansible decides and applies configuration changes
+-----------------------------------------------------
+- Facts: Ansible gathers facts (when `gather_facts: yes`) to detect OS family and host facts used in tasks.
+- Inventory & targeting: Hosts/groups from `inventory` determine the task targets.
+- Variable precedence: Ansible resolves variables according to precedence (host_vars, group_vars, play vars, role defaults, etc.).
+- Idempotence & state: Modules ensure desired `state`; tasks change resources only when necessary.
+- Check mode: Run with `--check` to preview planned changes without applying them.
+- Privilege escalation: Use `become` or `-b` for tasks that require elevated privileges.
+- Handlers: Notified handlers run at play end if any tasks changed state.
+- Diff & debugging: Use `--diff` and `-vvv` for diffs and verbose output.
+- Failure handling: Plays stop on failures unless errors are explicitly handled.
+
+```

@@ -1,0 +1,34 @@
+AnsibleHandlers_12
+==================
+
+Overview
+--------
+Examples demonstrating handlers and notifications in Ansible playbooks.
+
+Prerequisites
+-------------
+- Ansible installed.
+
+Quick tests
+-----------
+1. Run the provided playbook (if present) to trigger handlers:
+
+   ansible-playbook -i inventory provisioning.yaml --check
+
+2. Use `-v` or `-vvv` for more output while debugging handler invocation.
+
+Notes
+-----
+- Handlers are defined under `handlers/main.yml` within roles or playbooks.
+
+How Ansible decides and applies configuration changes
+-----------------------------------------------------
+- Facts & inventory: Facts and inventory determine host-specific behavior which may trigger handlers.
+- Variable precedence: Variables from multiple sources are resolved before tasks run.
+- Idempotence: Tasks change state only when modules determine a difference.
+- Check mode: Use `--check` to preview handler-triggering changes without applying them.
+- Become: Use `become`/`-b` for tasks that require elevated privileges.
+- Handlers: Notified handlers execute at the end of the play when tasks report changes.
+- Debugging: Use `-v/ -vvv` and `--diff` to investigate changes and handler triggers.
+
+```

@@ -1,0 +1,37 @@
+AnsibleFactsVarPract_09
+=======================
+
+Overview
+--------
+Examples for gathering facts and practicing variable precedence and usage in Ansible.
+
+Prerequisites
+-------------
+- Ansible installed.
+
+Quick tests
+-----------
+1. Gather facts for a host:
+
+   ansible <host> -i inventory -m setup
+
+2. Run included playbooks that demonstrate vars precedence:
+
+   ansible-playbook -i inventory vars_precedence.yaml
+
+Notes
+-----
+- See `group_vars` and `host_vars` for variable examples.
+
+How Ansible decides and applies configuration changes
+-----------------------------------------------------
+- Facts: `setup`-gathered facts are used in conditionals and template rendering.
+- Inventory & targeting: Variables in `host_vars` and `group_vars` determine per-host behavior.
+- Variable precedence: Ansible applies variables according to precedence rules which affect final values.
+- Idempotence & state: Tasks modify state only when the module reports a change.
+- Check mode: Use `--check` to preview variable-driven changes before applying.
+- Privilege escalation: Use `become` or CLI `-b` for tasks requiring elevated rights.
+- Handlers & diffs: Handlers run when tasks report changes; use `--diff` to inspect rendered template differences.
+- Failure handling: Use explicit checks or `failed_when` for nuanced error handling.
+
+```

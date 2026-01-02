@@ -1,0 +1,35 @@
+AnsibleTags_13
+==============
+
+Overview
+--------
+Examples showing use of tags to run subsets of tasks within playbooks.
+
+Prerequisites
+-------------
+- Ansible installed.
+
+Quick tests
+-----------
+1. Run a playbook with selective tags:
+
+   ansible-playbook -i inventory provisioning.yaml --tags "install,configure"
+
+2. Skip tags when running:
+
+   ansible-playbook -i inventory provisioning.yaml --skip-tags "deploy"
+
+Notes
+-----
+- Tags make iterative testing faster by limiting which tasks run.
+
+How Ansible decides and applies configuration changes
+-----------------------------------------------------
+- Facts & targeting: Inventory and gathered facts still determine hosts and behavior when using tags.
+- Tags: Tasks are selected by tags; only those tasks (and their handlers) are considered for execution.
+- Variable precedence & idempotence: Variables resolve as usual; modules change state only when necessary.
+- Check mode: `--check` still previews changes for the chosen tag subset.
+- Privilege escalation: `become` applies to tasks selected by tags when required.
+- Debug & diff: Use `--diff` and `-vvv` to inspect changes for tagged tasks.
+
+```

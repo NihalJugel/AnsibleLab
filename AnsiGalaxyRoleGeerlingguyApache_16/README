@@ -1,0 +1,35 @@
+AnsiGalaxyRoleGeerlingguyApache_16
+=================================
+
+Overview
+--------
+Examples for using Galaxy roles (e.g., geerlingguy.apache) and wrapping them with local roles/playbooks.
+
+Prerequisites
+-------------
+- Ansible and `ansible-galaxy` available to install roles.
+
+Quick tests
+-----------
+1. Install required roles (if `requirements.yml` present):
+
+   ansible-galaxy install -r requirements.yml
+
+2. Run the example playbook that uses the Galaxy role:
+
+   ansible-playbook -i inventory provisioning.yaml
+
+Notes
+-----
+- Check `roles/` for local role examples and `tests/` for any role tests.
+
+How Ansible decides and applies configuration changes
+-----------------------------------------------------
+- Roles & handlers: Galaxy roles and local roles follow the same task/handler semantics; handlers run when tasks change state.
+- Variable precedence: Role defaults can be overridden by higher-precedence vars (play vars, host/group vars).
+- Idempotence: Well-designed roles use idempotent modules to ensure safe re-runs.
+- Check mode: Test role behavior with `--check` and use `--diff` to examine template/file changes.
+- Privilege escalation: Roles that manage services or packages require `become`/`-b` when needed.
+- Debugging: Use `-vvv` for detailed role execution output and failure diagnostics.
+
+```

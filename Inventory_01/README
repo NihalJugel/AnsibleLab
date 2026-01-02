@@ -1,0 +1,63 @@
+Inventory_01
+============
+
+Overview
+--------
+This folder contains a simple Ansible inventory used for lab exercises and demonstrations.
+
+Prerequisites
+-------------
+- Ansible installed (recommended: Ansible 2.9+).
+- Python 3 installed on the control machine.
+- SSH access to the managed hosts (or use `localhost` for local testing).
+- A terminal (Git Bash, WSL, or PowerShell) on Windows.
+
+Files
+-----
+- inventory: the inventory file listing hosts and groups for this lab.
+
+Quick tests
+-----------
+1. Validate the inventory (JSON output):
+
+	ansible-inventory -i inventory --list
+
+2. Test connectivity to all hosts (ping module):
+
+	ansible all -i inventory -m ping
+
+3. Run an ad-hoc command on a group or host (example runs `uname -a`):
+
+	ansible <group_or_host> -i inventory -m shell -a "uname -a"
+
+Notes
+-----
+- If your hosts require a specific SSH user or private key, add `-u <user>` and `--private-key <path>` to the commands.
+- When running on Windows, prefer Git Bash or WSL for a smoother Unix-like shell experience.
+- Replace `inventory` with a relative or absolute path if you invoke commands from a different working directory.
+
+Troubleshooting
+---------------
+- If `ansible` commands fail with SSH errors, verify SSH connectivity manually:
+
+	ssh <user>@<host>
+
+- Use `-vvv` on Ansible commands for verbose debugging output, e.g.:
+
+	ansible all -i inventory -m ping -vvv
+
+
+How Ansible decides and applies configuration changes
+-----------------------------------------------------
+- Facts: Ansible gathers host facts (when `gather_facts: yes`) to detect OS, packages, and other host data used by conditionals and templates.
+- Inventory & targeting: Hosts and groups from the `inventory` determine which hosts receive tasks.
+- Variable precedence: Variables are resolved according to Ansible's precedence (host_vars, group_vars, play vars, role defaults, etc.).
+- Idempotence & state: Modules declare desired `state` and change resources only when necessary.
+- Check mode: Use `--check` to preview changes without applying them; not all modules support check mode fully.
+- Privilege escalation: Tasks that require elevated rights run when `become: yes` or CLI `-b` is used.
+- Handlers: Tasks that `notify` handlers will trigger those handlers at the end of the play if changes occurred.
+- Diff & debugging: Use `--diff` and `-vvv` to see file diffs and verbose debugging output.
+
+```
+
+

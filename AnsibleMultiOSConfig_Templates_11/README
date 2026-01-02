@@ -1,0 +1,34 @@
+AnsibleMultiOSConfig_Templates_11
+================================
+
+Overview
+--------
+Examples using templates and multi-OS conditional templates (`ntp_debian.conf.j2`, `ntp_redhat.conf.j2`).
+
+Prerequisites
+-------------
+- Ansible installed and basic familiarity with Jinja2 templates.
+
+Quick tests
+-----------
+1. Preview a template rendered for a host using `ansible -m template` via a playbook or by running a small playbook with `--check`.
+
+2. Run playbook to deploy config templates (dry-run first):
+
+   ansible-playbook -i inventory provisioning.yaml --check
+
+Notes
+-----
+- Templates are in the `templates/` directory and may be selected by OS family facts.
+
+How Ansible decides and applies configuration changes
+-----------------------------------------------------
+- Facts: Gathered facts determine which templates are selected for each OS family.
+- Inventory & targeting: Play targets determine which hosts receive rendered templates.
+- Variable precedence: Template variables resolve according to Ansible's precedence rules.
+- Idempotence & state: `template` replaces remote files only when rendered content differs.
+- Check mode & diff: Use `--check` and `--diff` to preview template renderings and diffs.
+- Privilege escalation: Use `become`/`-b` when templates require writing to protected locations.
+- Handlers: Templates often `notify` handlers (e.g., service restart) when changes occur.
+
+```

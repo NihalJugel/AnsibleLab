@@ -1,0 +1,36 @@
+AnsibleConfigurationUpdated_05
+===============================
+
+Overview
+--------
+Repository demonstrating updated Ansible configuration examples and settings.
+
+Prerequisites
+-------------
+- Ansible installed and basic familiarity with `ansible.cfg` settings.
+
+Quick tests
+-----------
+1. Inspect `ansible.cfg` in this folder and run a basic inventory check:
+
+   ansible-inventory -i inventory --list
+
+2. Run a simple ping against hosts:
+
+   ansible all -i inventory -m ping
+
+Notes
+-----
+- Changes to `ansible.cfg` affect behavior when running commands from this directory.
+
+How Ansible decides and applies configuration changes
+-----------------------------------------------------
+- Configuration: `ansible.cfg` values (inventory, forks, privilege escalation settings) influence how tasks run.
+- Facts & inventory: Facts and inventory determine OS and target hosts used by playbooks.
+- Variable precedence: Settings and variables resolve based on Ansible precedence rules.
+- Idempotence & state: Tasks use modules that aim to be idempotent and change system state only when required.
+- Check mode and diff: Use `--check` and `--diff` to preview changes and view affected file diffs.
+- Privilege escalation: `become` and related settings in `ansible.cfg` control privilege escalation behavior.
+- Handlers & failure handling: Handlers run on change notifications; failures stop the play unless handled.
+
+```

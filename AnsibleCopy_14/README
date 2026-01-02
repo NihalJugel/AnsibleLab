@@ -1,0 +1,42 @@
+AnsibleCopy_14
+==============
+
+Overview
+--------
+Examples demonstrating the `copy` module and file handling in Ansible.
+
+Prerequisites
+-------------
+- Ansible installed (2.9+ recommended).
+- SSH access to target hosts.
+
+Quick tests
+-----------
+1. Validate inventory:
+
+   ansible-inventory -i inventory --list
+
+2. Use an ad-hoc copy task to deploy a file from `files/` to remote hosts:
+
+   ansible all -i inventory -m copy -a "src=files/dev.txt dest=/tmp/dev.txt" -b
+
+3. Run any included playbook (if present) in check mode first:
+
+   ansible-playbook -i inventory provisioning.yaml --check
+
+Notes
+-----
+- Use `-b` when copying files to locations that require elevated privileges.
+
+How Ansible decides and applies configuration changes
+-----------------------------------------------------
+- Facts: Ansible may gather facts used to select correct source templates or paths.
+- Inventory & targeting: Inventory selects target hosts for copy operations.
+- Variable precedence: Destination paths and options may come from group/host/play variables.
+- Idempotence & state: The `copy` and `template` modules are idempotent and will only replace files when content differs.
+- Check mode: Use `--check` to preview file deployments (templates and copies will show changes when supported).
+- Privilege escalation: Use `-b`/`become` when writing to privileged locations.
+- Diff & debugging: Use `--diff` to see text diffs for changed files.
+- Failure handling: Copy errors surface and halt the play unless explicitly handled.
+
+```
